@@ -124,7 +124,9 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
   desc = "Restore folds and cursor after configuring folding",
   callback = function(args)
     if can_save_view(args.buf) then
-      vim.cmd("silent! loadview")
+      -- View files end with `doautoall SessionLoadPost`, and plugins such as Neogit
+      -- treat that as a restored session and close their buffers.
+      vim.cmd("silent! noautocmd loadview")
     end
   end,
 })
